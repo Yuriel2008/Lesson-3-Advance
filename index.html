@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>If Statment Practice</title>
+  </head>
+
+  <body>
+    <h1>Lecture 3: Practice conditional statement</h1>
+    <span id="lecture-one">0</span>
+    <br />
+    <span id="max">b is the largest</span>
+    <br />
+    <input id="add-a" type="number a" placeholder="number a" />
+    <br />
+    <input id="add-b" type="number b" placeholder="number b" />
+    <br />
+    <span id="Total">Total:</span>
+    <br />
+    <button id="button">Add</button>
+    <script>
+      {
+        let a = 10;
+        let b = 5;
+        let c = 30;
+
+        let max = -999;
+
+        if (a > b) {
+          document.getElementById("lecture-one").innerText = "a > b";
+        } else if (a < b) {
+          document.getElementById("lecture-one").innerText = "a < b";
+        } else {
+          doument.getElementById("lecture-one").innerText = "a = b";
+        }
+
+        if (max < a) {
+          max = a;
+        }
+        if (max < b) {
+          max = b;
+        }
+        if (max < c) {
+          max = c;
+        }
+        document.getElementById("max").innerText = "Max number is " + max;
+      }
+
+      document.getElementById("button").onclick = () => {
+        console.log("Click to the button");
+
+        let a = document.getElementById("add-a").value;
+        let b = document.getElementById("add-b").value;
+        a = Number(a);
+        b = Number(b);
+        let total = a + b;
+        console.log(total);
+        document.getElementById("Total").innerText = "Total: " + total;
+      }
+
+
+      // Have an input to enter your age
+      //Remember you need a button to click register
+      //Check, if the age User > 18.
+      // See in the screen a green Text: "You can create an account"
+      //if not, "You are too young!!!""
+    </script>
+  </body>
+</html>

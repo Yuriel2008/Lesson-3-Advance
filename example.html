@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account Registration</title>
+  </head>
+  <style>
+    body {
+      text-align: center;
+      font-family: sans-serif;
+    }
+    .message-warning,
+    .message-info,
+    .message-success {
+      color: white;
+      padding: 10px;
+      border-radius: 5px;
+      font-size: 1.5rem;
+      display: inline-block;
+    }
+    .message-warning {
+      background-color: #dc3545;
+    }
+    .message-success {
+      background-color: #28a745;
+    }
+    .message-info {
+      background-color: #6c757d;
+    }
+    #button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+    #age {
+      padding: 10px;
+      font-size: 16px;
+      text-align: center;
+      width: 250px;
+    }
+    #age::placeholder {
+      font-size: 16px;
+    }
+  </style>
+  <body>
+    <h1>Enter your Age:</h1>
+    <input
+      id="age"
+      type="text"
+      placeholder="e.g., 25, 12-12-2012, or Dec 12, 2012"
+    />
+    <br />
+    <button id="button">Register</button>
+    <br />
+    <h1 id="warning"></h1>
+    <script>
+      document.getElementById("button").onclick = () => {
+        console.log("Click to the button");
+
+        const a = document.getElementById("age").value;
+        const getElement = document.getElementById("warning");
+        if (a === "") {
+          console.log("You clicked the button");
+          getElement.innerHTML = "Please enter number.";
+          getElement.className = "message-info";
+        } else if (/[a-zA-Z]/.test(a)) {
+          const birthDate = new Date(a);
+          const today = new Date();
+          let age = today.getFullYear() - birthDate.getFullYear();
+          const monthDifference = today.getMonth() - birthDate.getMonth();
+          if (
+            monthDifference < 0 ||
+            (monthDifference === 0 && today.getDate() < birthDate.getDate())
+          ) {
+            age = age - 1;
+          }
+          if (age < 18) {
+            console.log("You clicked the button then");
+            getElement.innerHTML = "You are too young!!!";
+            getElement.className = "message-warning";
+          } else {
+            getElement.innerHTML = "Successfully registered!!!.";
+            getElement.className = "message-success";
+          }
+        } else if (a.includes("/") || a.includes("-")) {
+          const formattedDate = a.replace(/-/g, "/");
+          const parts = formattedDate.split("/");
+          if (parts.length === 3) {
+            const month = Number(parts[0]);
+            const day = Number(parts[1]);
+            const year = Number(parts[2]);
+            const birthDate = new Date(year, month - 1, day);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDifference = today.getMonth() - birthDate.getMonth();
+            if ( monthDifference < 0 ||(monthDifference === 0 && today.getDate() < birthDate.getDate())
+            ) {
+              age = age - 1;
+            }
+          if (age < 18) {
+            getElement.innerHTML = "You are too young!!!";
+            getElement.className = "message-warning";
+          } else {
+            getElement.innerHTML = "Successfully registered!!!";
+            getElement.className = "message-success";
+          }
+        }  else {
+            getElement.innerHTML = "Invalid date format.";
+            getElement.className = "message-warning";
+          }
+        } else {
+          const age = Number(a);
+          if (age < 18) {
+            getElement.innerHTML = "You are too young!!!";
+            getElement.className = "message-warning";
+          } else {
+            getElement.innerHTML = "Successfully registered!!!";
+            getElement.className = "message-success";
+          }
+        }
+      };
+    </script>
+  </body>
+</html>
